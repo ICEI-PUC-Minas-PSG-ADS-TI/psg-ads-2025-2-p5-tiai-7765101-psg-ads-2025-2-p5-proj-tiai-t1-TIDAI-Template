@@ -55,24 +55,15 @@ Eles ajudam a planejar, comunicar ideias e validar a interface com antecedência
 
 ## 4.3 Diagrama de Classes
 
-O diagrama de classes ilustra graficamente como será a estrutura do software, e como cada uma das classes da sua estrutura estarão interligadas. Essas classes servem de modelo para materializar os objetos que executarão na memória.
+<img width="693" height="597" alt="Diagrama de Classes" src="https://github.com/user-attachments/assets/a988447e-fa65-4122-a1c5-7d686b898b00" />
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de Classes”.
-
-> - [Diagramas de Classes - Documentação da IBM](https://www.ibm.com/docs/pt-br/rational-soft-arch/9.6.1?topic=diagrams-class)
-> - [O que é um diagrama de classe UML? | Lucidchart](https://www.lucidchart.com/pages/pt/o-que-e-diagrama-de-classe-uml)
-
----
 
 **BANCO DE DADOS**
 
 ## 4.4. Modelo de Dados
 
-A solução proposta exige um banco de dados capaz de armazenar e relacionar as informações necessárias para os processos mapeados, garantindo integridade e controle de acesso por perfil de usuário.
+<img width="599" height="525" alt="Modelo de Dados" src="https://github.com/user-attachments/assets/3e19ba5d-b697-4c77-8cca-c414d21a1dfb" />
 
-O desenvolvimento deve seguir **três etapas**:
-
----
 
 ### 4.4.1 Diagrama Entidade-Relacionamento (DER)
 
