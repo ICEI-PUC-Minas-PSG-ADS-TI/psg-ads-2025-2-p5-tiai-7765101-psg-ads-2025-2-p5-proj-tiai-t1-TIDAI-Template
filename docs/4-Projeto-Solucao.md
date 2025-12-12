@@ -6,19 +6,13 @@
 **ARQUITETURA DO SOFTWARE**
 ## 4.1. Arquitetura da Solução
 
-Nesta seção, descreva como os componentes do sistema se organizam e interagem.  
-Inclua um **diagrama de arquitetura** mostrando módulos, camadas e tecnologias utilizadas.
+A arquitetura da solução é fundamentada em um modelo de duas camadas principais: a camada de frontend, que será hospedada na Vercel devido à sua excelente compatibilidade com a tecnologia adotada e aos generosos limites de seu plano de hospedagem, e a camada de backend, hospedada no Microsoft Azure, aproveitando a compatibilidade com a tecnologia utilizada e a parceria estratégica com a instituição de ensino. A tecnologia escolhida para o frontend é o React, enquanto o backend será desenvolvido em .NET Core. A comunicação entre as camadas será realizada por meio de requisições HTTPS, com o frontend consumindo a API exposta pelo backend. Para a segurança e controle de acesso, será implementado um sistema de autenticação baseado em JWT (JSON Web Tokens), no qual o token será armazenado de forma segura nos cookies do navegador e enviado a cada requisição para validação no backend.
 
-**Orientações:**
-- Indique quais módulos compõem a solução (ex.: frontend, backend, banco de dados, APIs externas).
-- Especifique as tecnologias e frameworks adotados (ex.: React, Node.js, MySQL).
-- Explique como ocorre a comunicação entre os módulos.
-
-**Exemplo de diagrama:**
+**Diagrama de Arquitetura:**
  
- ![Exemplo de Arquitetura](./images/arquitetura-exemplo.png)
+ <img width="815" height="560" alt="React drawio" src="https://github.com/user-attachments/assets/07d1c8e2-a846-428e-9e2e-fc23fab158c6" />
 
- 📌 **Entrega:** inserir o diagrama e a descrição detalhada de cada parte.
+
  
 ---
 **MODELAGEM VISUAL DAS TELAS**
@@ -38,17 +32,32 @@ Eles ajudam a planejar, comunicar ideias e validar a interface com antecedência
 - **Wireframe** → simples, sem cores ou imagens detalhadas; foca na estrutura e posicionamento.  
 - **Mockup** → mais próximo do visual final, com cores, fontes e imagens, mas sem interatividade completa.
 
-**Exemplo de wireframe:**
-![Exemplo de Wireframe](images/wireframe-example.png)
-
-📌 **Entrega:** incluir imagens ou links para os wireframes/mockups.
-
-**Wireframe 1 — Tela Principal**  
-*(inserir imagem ou diagrama)*
+**Wireframe 1 — Tela Welcome** 
+![Welcome](https://github.com/user-attachments/assets/1e5a3127-d631-4c9f-8249-37eeb58920d2)
 
 **Wireframe 2 — Tela de Login**  
-*(inserir imagem ou diagrama)*
+![Login](https://github.com/user-attachments/assets/9bfa9fc6-dbac-48f3-a7b8-5de856216243)
 
+**Wireframe 3 — Tela Cadastro**  
+![Cadastro](https://github.com/user-attachments/assets/1f1321c2-e04c-4d93-a7a6-36c4290a6c8c)
+
+**Wireframe 4 — Tela Principal**  
+![Home](https://github.com/user-attachments/assets/0b2dc476-796e-4d11-95d1-9ab615f0749e)
+
+**Wireframe 5 — Tela Video_1** 
+![Video_1](https://github.com/user-attachments/assets/fe150193-5446-4785-95af-66106d7ec5bc)
+
+**Wireframe 6 — Tela Video_2** 
+![Video_2](https://github.com/user-attachments/assets/a9d05522-a221-446c-8428-434db58010f4)
+
+**Wireframe 7 — Tela Pergunta_1** 
+![Pergunta_1](https://github.com/user-attachments/assets/4e1718b1-1066-42c4-8095-cc104b150b27)
+
+**Wireframe 8 — Tela Pergunta_2** 
+![Pergunta_2](https://github.com/user-attachments/assets/334aebe5-55a9-4d17-9fd8-f4523fd9da07)
+
+**Wireframe 9 — Tela Perfil** 
+![Perfil](https://github.com/user-attachments/assets/4e20f17b-98b6-47b4-b33f-93677a9e6549)
 
 ---
 **UML**
@@ -62,6 +71,175 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de
 > - [Diagramas de Classes - Documentação da IBM](https://www.ibm.com/docs/pt-br/rational-soft-arch/9.6.1?topic=diagrams-class)
 > - [O que é um diagrama de classe UML? | Lucidchart](https://www.lucidchart.com/pages/pt/o-que-e-diagrama-de-classe-uml)
 
+<img width="810" height="834" alt="Diagrama sem nome-Página-2 drawio" src="https://github.com/user-attachments/assets/e234136c-a517-42d5-860e-9ebd2db240a2" />
+
+Código:
+
+@startuml Diagrama_de_Classes
+
+' Definição das Classes (Baseadas nas Tabelas)
+
+class Usuario {
+  - idUsuario: INT
+  - nome: VARCHAR(100)
+  - email: VARCHAR(100)
+  - senha: VARCHAR(255)
+  - fotoPerfil: VARCHAR(255)
+  - tipoUsuario: ENUM(...)
+  - classificacao: DECIMAL(3,2)
+  - bio: TEXT
+  - dataCadastro: TIMESTAMP
+  - ativo: TINYINT(1)
+  - emailVerificado: TINYINT(1)
+  - ultimoAcesso: TIMESTAMP
+  -- Métodos --
+  + cadastrarUsuario()
+  + fazerLogin(email, senha)
+  + atualizarPerfil()
+}
+
+class AreaInteresse {
+  - idArea: INT
+  - nomeArea: VARCHAR(100)
+  - descricao: TEXT
+  - corHex: VARCHAR(7)
+  - ativo: TINYINT(1)
+  - dataCriacao: TIMESTAMP
+  -- Métodos --
+  + criarArea()
+  + consultarConteudos(idArea)
+}
+
+class Conteudo {
+  - idConteudo: INT
+  - titulo: VARCHAR(150)
+  - descricao: TEXT
+  - tipo: ENUM(...)
+  - urlVideo: VARCHAR(255)
+  - duracao: INT
+  - dataPublicacao: TIMESTAMP
+  - publico: TINYINT(1)
+  - ativo: TINYINT(1)
+  - visualizacoes: INT
+  -- Métodos --
+  + publicar()
+  + editar()
+}
+
+class Comentario {
+  - idComentario: INT
+  - texto: TEXT
+  - dataComentario: TIMESTAMP
+  - ativo: TINYINT(1)
+  -- Métodos --
+  + comentar(idConteudo)
+  + excluir()
+}
+
+class Visualizacao {
+  - idVisualizacao: INT
+  - tempoAssistido: INT
+  - dataVisualizacao: TIMESTAMP
+  - concluido: TINYINT(1)
+  -- Métodos --
+  + registrarTempo(idConteudo, idUsuario, tempo)
+}
+
+class Interacao {
+  - idInteracao: INT
+  - tipoInteracao: ENUM(...)
+  - dataInteracao: TIMESTAMP
+  -- Métodos --
+  + registrarInteracao(tipo)
+}
+
+class Recomendacao {
+  - idRecomendacao: INT
+  - prioridade: DECIMAL(5,2)
+  - dataRecomendacao: TIMESTAMP
+  - visualizada: TINYINT(1)
+  -- Métodos --
+  + gerarRecomendacao()
+  + marcarComoVisualizada()
+}
+
+class PreferenciaUsuario {
+  - idPreferencia: INT
+  - tipoConteudoPreferido: ENUM(...)
+  - dataPreferencia: TIMESTAMP
+  - nivelInteresse: ENUM(...)
+  -- Métodos --
+  + definirPreferencia(tipo, nivel)
+}
+
+class UsuarioAreaInteresse {
+  - idUsuarioArea: INT
+  - dataAssociacao: TIMESTAMP
+  -- Métodos --
+  + associarArea()
+  + desassociarArea()
+}
+
+class RecuperacaoSenha {
+  - idRecuperacao: INT
+  - token: VARCHAR(100)
+  - dataSolicitacao: TIMESTAMP
+  - dataExpiracao: TIMESTAMP
+  - utilizado: TINYINT(1)
+  -- Métodos --
+  + solicitarToken()
+  + validarToken(token)
+}
+
+' Relacionamentos (Associações baseadas em Chaves Estrangeiras)
+
+' USUARIO com CONTEUDO (1:N - Usuário publica Conteúdo)
+Usuario "1" -- "0..*" Conteudo : publica/é publicado por
+
+' USUARIO com PREFERENCIA_USUARIO (1:N)
+Usuario "1" -- "0..*" PreferenciaUsuario : define
+
+' USUARIO com COMENTARIO (1:N)
+Usuario "1" -- "0..*" Comentario : faz
+
+' USUARIO com VISUALIZACAO (1:N)
+Usuario "1" -- "0..*" Visualizacao : registra
+
+' USUARIO com INTERACAO (1:N)
+Usuario "1" -- "0..*" Interacao : realiza
+
+' USUARIO com RECOMENDACAO (1:N)
+Usuario "1" -- "0..*" Recomendacao : recebe
+
+' USUARIO com RECUPERACAO_SENHA (1:N)
+Usuario "1" -- "0..*" RecuperacaoSenha : solicita
+
+' USUARIO com AREA_INTERESSE (N:M - Tabela Associativa)
+Usuario "1" -- "0..*" UsuarioAreaInteresse
+AreaInteresse "1" -- "0..*" UsuarioAreaInteresse
+UsuarioAreaInteresse "1" *-- "1" Usuario : idUsuario
+UsuarioAreaInteresse "1" *-- "1" AreaInteresse : idArea
+
+
+' CONTEUDO com AREA_INTERESSE (1:N - Conteúdo pertence a uma Área)
+AreaInteresse "1" -- "0..*" Conteudo : pertence a/tem
+
+' CONTEUDO com COMENTARIO (1:N)
+Conteudo "1" -- "0..*" Comentario : tem
+
+' CONTEUDO com VISUALIZACAO (1:N)
+Conteudo "1" -- "0..*" Visualizacao : registra
+
+' CONTEUDO com INTERACAO (1:N)
+Conteudo "1" -- "0..*" Interacao : relaciona-se com
+
+' CONTEUDO com RECOMENDACAO (1:N)
+Conteudo "1" -- "0..*" Recomendacao : é
+
+' PREFERENCIA_USUARIO com AREA_INTERESSE (1:N - Preferência para uma Área)
+AreaInteresse "1" -- "0..*" PreferenciaUsuario : se refere a
+
+@enduml
 ---
 
 **BANCO DE DADOS**
@@ -76,17 +254,8 @@ O desenvolvimento deve seguir **três etapas**:
 
 ### 4.4.1 Diagrama Entidade-Relacionamento (DER)
 
-O **Diagrama Entidade-Relacionamento (DER)** descreve as entidades, atributos e relacionamentos do sistema.  
-Utilize a ferramenta **[BR Modelo Web](https://www.brmodeloweb.com/lang/pt-br/index.html)** para criar o diagrama.
 
-**Orientações:**
-- Todas as entidades devem possuir chave primária.
-- Relacionamentos devem estar corretamente cardinalizados.
-- O diagrama deve contemplar todas as funcionalidades levantadas nos processos de negócio.
-
-**Exemplo de imagem:**
-
-![Diagrama ER - Exemplo](./images/DER.png)
+![Diagrama ER](./images/DerEduTroca.png)
 
 📌 **Entrega:** gere o diagrama no BR Modelo, exporte em **.png** e inclua-o nesta seção.
 
@@ -94,22 +263,10 @@ Utilize a ferramenta **[BR Modelo Web](https://www.brmodeloweb.com/lang/pt-br/in
 ---
 
 ### 4.4.2 Esquema Relacional
+![MODELO FISICO_page-0001](https://github.com/user-attachments/assets/b1969187-a44d-4848-ba67-d7497a929fbb)
 
-O **Esquema Relacional** converte o Modelo ER para tabelas relacionais, incluindo chaves primárias, estrangeiras e restrições de integridade.  
-Utilize o **[MySQL Workbench](https://www.mysql.com/products/workbench/)** para gerar o diagrama de tabelas (Modelo Lógico).
 
-**Orientações:**
-- Inclua todos os atributos das entidades.
-- Defina tipos de dados adequados para cada campo.
-- Configure as restrições de integridade (NOT NULL, UNIQUE, FOREIGN KEY, etc.).
 
-📌 **Entrega:** exporte o diagrama do Workbench e adicione a imagem aqui.
-
-**Exemplo de imagem:**
-
-![Esquema Relacional - Exemplo](./images/TabelasBD.png)
-
----
 
 ### 4.4.3 Modelo Físico
 
