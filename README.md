@@ -1,25 +1,34 @@
-# TÍTULO DO PROJETO
+# GiveLife (provissório)
 
-`CURSO`
+`Tecnologia em Análise e Desenvolvimento de Sistemas`
 
-`DISCIPLINA`
+`Trabalho Interdisciplinar: Aplicações InovadorasPessoas`
 
-`SEMESTRE`
+`5º Semestre`
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
+Este projeto visa desenvolver um site de coleta e doação de sangue com o objetivo de
+democratizar e facilitar a comunicação entre doadores e receptores, incluindo pacientes e
+hospitais. O site funcionará como uma ponte digital, oferecendo uma plataforma acessível
+para o agendamento de doações, cadastro de doadores e acompanhamento de estoques de
+sangue em tempo real. Com a crescente necessidade de sangue para tratamentos médicos e
+emergências, o projeto busca aumentar a conscientização e a participação dos cidadãos na
+doação de sangue. Os resultados esperados incluem um aumento no número de doações e um
+melhor gerenciamento dos estoques de sangue, beneficiando diretamente hospitais e pacientes
+que dependem desse recurso vital. 
 
-ODS Alinhados:
+ODS 3 Saúde e Bem-Estar 
 
 ## Integrantes
 
-* Nome completo do aluno 1
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
+* Ingrid Mendes Martins Correa  
+* Júlio Navarro de Oliveira
+* Nathanael Victor Souza de Oliveira
+* Samyr Endrigo Póvoa de Souza
+* Tarsis Augustus Simão Conrado
 
 ## Orientador
 
-* Nome completo do professor 1
+* Juliana Padilha
 
 ## Instruções de utilização
 
